@@ -41,6 +41,24 @@ from .managed_identity import (
     ArcPlatformNotSupportedError,
     )
 
+# Agent Identity support for Microsoft Entra Agent ID
+from .agent_identity import (
+    AgentIdentityApplication,
+    AgentIdentityConfig,
+    AgentIdentityError,
+    AgentBlueprintError,
+    AgentTokenExchangeError,
+    AgentIdentityConfigError,
+    AGENT_TOKEN_EXCHANGE_SCOPE,
+    )
+from .agent_token_validation import (
+    AgentTokenValidator,
+    decode_agent_token_claims,
+    is_agent_identity_token,
+    is_agent_user_token,
+    get_parent_application_id,
+    )
+
 # Putting module-level exceptions into the package namespace, to make them
 # 1. officially part of the MSAL public API, and
 # 2. can still be caught by the user code even if we change the module structure.

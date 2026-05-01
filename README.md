@@ -101,6 +101,29 @@ There will be some variations for different flows. They are demonstrated in
 
 Refer the [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-python/wiki) pages for more details on the MSAL Python functionality and usage.
 
+## Agent Identity Support (Preview)
+
+MSAL Python now supports [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id) — a new identity model for AI agents in the Microsoft identity platform.
+
+```python
+from msal import AgentIdentityApplication, AgentIdentityConfig
+
+config = AgentIdentityConfig(
+    blueprint_client_id="<BLUEPRINT_CLIENT_ID>",
+    agent_identity_client_id="<AGENT_IDENTITY_CLIENT_ID>",
+)
+app = AgentIdentityApplication(
+    config=config,
+    client_credential="<SECRET>",
+    authority="https://login.microsoftonline.com/<TENANT_ID>",
+)
+result = app.acquire_token_for_agent(scopes=["https://graph.microsoft.com/.default"])
+```
+
+**Supported flows:** Autonomous Agent, Agent OBO, Agent User
+
+See [docs/agent-identity.md](docs/agent-identity.md) for full documentation, API reference, and examples.
+
 ## Migrating from ADAL
 
 If your application is using ADAL Python, we recommend you to update to use MSAL Python. No new feature work will be done in ADAL Python.
